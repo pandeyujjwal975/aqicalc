@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documentation | AQI to Cigarette Calculator</title>
+  <meta name="description" content="Detailed documentation of AQI to Cigarette Calculator by Ujjwal Pandey.">
+  <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/3069/3069186.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    html{scroll-behavior:smooth}
+    .toc{background:#fff;border:1px solid var(--border);border-radius:18px;padding:26px 28px;margin-bottom:26px;box-shadow:0 8px 26px rgba(60,45,30,.05);width:100%}
+    .toc-head{display:flex;justify-content:space-between;align-items:center;gap:14px;cursor:pointer;user-select:none}
+    .toc-head h2{font-size:20px;margin-bottom:0}
+    .toc-head h2 i{color:var(--accent);margin-right:8px}
+    #tocToggle{width:38px;height:38px;flex-shrink:0;display:flex;align-items:center;justify-content:center;padding:0;border-radius:50%;background:#F1EDE6;color:var(--text);font-size:15px;box-shadow:none;border:1px solid var(--border);cursor:pointer;transition:.3s}
+    #tocToggle:hover{background:var(--accent-soft);color:var(--accent);transform:none}
+    #tocToggle i{transition:transform .35s ease}
+    #tocToggle.closed i{transform:rotate(180deg)}
+    #tocList{padding-left:22px;line-height:2.1;margin-top:16px;overflow:hidden;max-height:700px;opacity:1;transition:max-height .45s ease,opacity .35s ease,margin .35s ease}
+    #tocList.hide{max-height:0;opacity:0;margin-top:0}
+    .toc a{color:#44403C;font-weight:600}
+    .toc a:hover{color:var(--accent)}
+    .doc-card{scroll-margin-top:90px}
+    .back-top{display:inline-block;margin-top:16px;font-size:14px;font-weight:700;color:var(--accent)}
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="logo"><i class="fa-solid fa-smoking"></i> AQI<span>Calc</span></div>
+    <nav>
+      <a href="index.html"><i class="fa-solid fa-calculator"></i><span>Calculator</span></a>
+      <a href="docs.html"><i class="fa-solid fa-book"></i><span>Docs</span></a>
+      <a href="https://github.com/pandeyujjwal975/aqicalc" target="_blank"><i class="fa-brands fa-github"></i><span>GitHub</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="docs">
+      <h1><i class="fa-solid fa-book-open"></i> Documentation</h1>
+      <p class="lead">Complete guide to the AQI to Cigarette Calculator: what it does, how the formula works, how to share and download the report, how to run it, and how to contribute.</p>
+
+      <div class="toc" id="top">
+        <div class="toc-head" id="tocHead">
+          <h2><i class="fa-solid fa-list"></i> Table of Contents</h2>
+          <button id="tocToggle" type="button" aria-label="Toggle table of contents">
+            <i class="fa-solid fa-chevron-up"></i>
+          </button>
+        </div>
+        <ol id="tocList">
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#how-to-use">How to Use</a></li>
+          <li><a href="#share">Share and Download Report</a></li>
+          <li><a href="#formula">Formula</a></li>
+          <li><a href="#aqi-table">AQI to PM2.5 Table</a></li>
+          <li><a href="#examples">Example Calculations</a></li>
+          <li><a href="#health">Health Levels</a></li>
+          <li><a href="#tech">Tech Stack</a></li>
+          <li><a href="#structure">Project Structure</a></li>
+          <li><a href="#run">Run Locally</a></li>
+          <li><a href="#deploy">Deploy on GitHub Pages</a></li>
+          <li><a href="#contribute">How to Contribute</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#disclaimer">Disclaimer</a></li>
+          <li><a href="#author">Author</a></li>
+        </ol>
+      </div>
+
+      <div class="doc-card" id="overview">
+        <h2><i class="fa-solid fa-circle-info"></i> 1. Overview</h2>
+        <p>AQI numbers alone do not scare anyone. Saying "AQI is 300" means nothing to most people, but saying "this air equals about 5 cigarettes a day" is instantly understood.</p>
+        <p style="margin-top:10px">This project converts the Air Quality Index of any Indian city into a cigarette equivalent for one day, using PM2.5 concentration and the Berkeley Earth rule of thumb.</p>
+        <a class="back-top" href="#top"><i class="fa-solid fa-arrow-up"></i> Back to top</a>
+      </div>
+
+      <div class="doc-card" id="features">
+        <h2><i class="fa-solid fa-star"></i> 2. Features</h2>
+        <ul>
+          <li>Instant calculation from AQI input or slider</li>
+          <li>Quick buttons for common AQI values: 50, 100, 200, 300, 450</li>
+          <li>Animated cigarette that burns shorter as AQI increases</li>
+          <li>Smoke animation from the burning tip</li>
+          <li>Result in per day, per week, and per month</li>
+          <li>PM2.5 value and AQI level with health message</li>
+          <li>Share on WhatsApp, Telegram, Email, Copy, and More apps</li>
+          <li>Download report as a PNG image</li>
+          <li>Fully responsive, works on mobile</li>
+        </ul>
+        <a class="back-top" href="#top"><i class="fa-solid fa-arrow-up"></i> Back to top</a>
+      </div>
+
+      <div class="doc-card" id="how-to-use">
+        <h2><i class="fa-solid fa-hand-pointer"></i> 3. How to Use</h2>
+        <ul>
+          <li>Check your city's current AQI from any weather or AQI app.</li>
+          <li>Type the AQI in the input box, or move the slider.</li>
+          <li>Press <b>Calculate</b>, or tap a quick button.</li>
+          <li>Read the result: cigarettes per day, PM2.5, level, weekly and monthly total.</li>
+          <li>Share it or download the PNG report.</li>
+        </ul>
+        <a class="back-top" href="#top"><i class="fa-solid fa-arrow-up"></i> Back to top</a>
+      </div>
+
+      <div class="doc-card" id="share">
+        <h2><i class="fa-solid fa-share-nodes"></i> 4. Share and Download Report</h2>
+        <p>After calculation, two buttons appear below the result:</p>
+        <ul>
+          <li><b><i class="fa-brands fa-whatsapp"></i> WhatsApp:</b> opens WhatsApp with the result ready to send.</li>
+          <li><b><i class="fa-brands fa-telegram"></i> Telegram:</b> opens Telegram share.</li>
+          <li><b><i class="fa-solid fa-envelope"></i> Email:</b> opens your email app with subject and result filled.</li>
+          <li><b><i class="fa-solid fa-copy"></i> Copy:</b> copies the result text.</li>
+          <li><b><i class="fa-solid fa-image"></i> PNG Report:</b> downloads the report image.</li>
+          <li><b><i class="fa-solid fa-ellipsis"></i> More:</b> opens your phone share menu for all other apps.</li>
+          <li><b><i class="fa-solid fa-download"></i> Download Report:</b> directly saves a PNG report card with AQI, PM2.5, cigarettes per day, week, and month.</li>
+        </ul>
+        <a class="back-top" href="#top"><i class="fa-solid fa-arrow-up"></i> Back to top</a>
+      </div>
+
+      <div class="doc-card" id="formula">
+        <h2><i class="fa-solid fa-square-root-variable"></i> 5. Formula</h2>
+        <p><b>Step 1:</b> Convert AQI to PM2.5 using Indian breakpoints and linear interpolation.</p>
+        <pre>PM2.5 = pLow + (AQI - aLow) *
+        (pHigh - pLow) / (aHigh - aLow)</pre>
+        <p style="margin-top:14px"><b>Step 2:</b> Convert PM2.5 to cigarettes using the Berkeley Earth rule:</p>
+        <pre>22 µg/m³ PM2.5 = 1 cigarette per day
+
+Cigarettes per day = PM2.5 / 22
+Cigarettes per week = Cigarettes per day x 7
+Cigarettes per month = Cigarettes per day x 30</pre>
+        <a class="back-top" href="#top"><i class="fa-solid fa-arrow-up"></i> Back to top</a>
+      </div>
+
+      <div class="doc-card" id="aqi-table">
+        <h2><i class="fa-solid fa-table"></i> 6. AQI to PM2.5 Table</h2>
+        <table class="doc-table">
+          <tr><th>AQI</th><th>Level</th><th>PM2.5</th></tr>
+          <tr><td>0 - 50</td><td>Good</td><td>0 - 30</td></tr>
+          <tr><td>51 - 100</td><td>Moderate</td><td>31 - 60</td></tr>
+          <tr><td>101 - 200</td><td>Poor</td><td>61 - 90</td></tr>
+          <tr><td>201 - 300</td><td>Very Poor</td><td>91 - 120</td></tr>
+          <tr><td>301 - 400</td><td>Severe</td><td>121 - 250</td></tr>
+          <tr><td>401 - 500</td><td>Severe+</td><td>251 - 500</td></tr>
+        </table>
+        <a class="back-top" href="#top"><i class="fa-solid fa-arrow-up"></i> Back to top</a>
+      </div>
+
+      <div class="doc-card" id="examples">
+        <h2><i class="fa-solid fa-calculator"></i> 7. Example Calculations</h2>
+        <table class="doc-table">
+          <tr><th>AQI</th><th>PM2.5</th><th>Cig / Day</th><th>Monthly</th></tr>
+          <tr><td>50</td><td>30.0</td><td>1.4</td><td>40.9</td></tr>
+          <tr><td>100</td><td>60.0</td><td>2.7</td><td>81.8</td></tr>
+          <tr><td>200</td><td>90.0</td><td>4.1</td><td>122.7</td></tr>
+          <tr><td>300</td><td>120.0</td><td>5.5</td><td>163.6</td></tr>
+          <tr><td>450</td><td>374.2</td><td>17.0</td><td>510.3</td></tr>
+        </table>
+        <a class="back-top" href="#top"><i class="fa-solid fa-arrow-up"></i> Back to top</a>
+      </div>
+
+      <div class="doc-card" id="health">
+        <h2><i class="fa-solid fa-heart-pulse"></i> 8. Health Levels</h2>
+        <ul>
+          <li><b>Good (0-50):</b> Air is clean, safe for outdoor activity.</li>
+          <li><b>Moderate (51-100):</b> Acceptable, sensitive people should be careful.</li>
+          <li><b>Poor (101-200):</b> Breathing discomfort, wear a mask outside.</li>
+          <li><b>Very Poor (201-300):</b> Serious effects, avoid outdoor exercise.</li>
+          <li><b>Severe (301-400):</b> Health emergency, stay indoors.</li>
+          <li><b>Severe+ (401-500):</b> Extremely dangerous, use N95 and air purifier.</li>
+        </ul>
+        <a class="back-top" href="#top"><i class="fa-solid fa-arrow-up"></i> Back to top</a>
+      </div>
+
+      <div class="doc-card" id="tech">
+        <h2><i class="fa-solid fa-layer-group"></i> 9. Tech Stack</h2>
+        <ul>
+          <li><b>HTML5</b> for page structure</li>
+          <li><b>CSS3</b> for design, cigarette, smoke, and share sheet</li>
+          <li><b>JavaScript</b> for calculation, sharing, and PNG report</li>
+          <li><b>Canvas API</b> for generating the PNG report</li>
+          <li><b>Font Awesome</b> for icons</li>
+          <li><b>Google Fonts (Inter)</b> for typography</li>
+        </ul>
+        <a class="back-top" href="#top"><i class="fa-solid fa-arrow-up"></i> Back to top</a>
+      </div>
+
+      <div class="doc-card" id="structure">
+        <h2><i class="fa-solid fa-folder-open"></i> 10. Project Structure</h2>
+        <pre>aqicalc/
+├── index.html   (calculator page)
+├── docs.html    (documentation page)
+├── style.css    (design + animation)
+├── script.js    (calculation + share + PNG)
+└── README.md    (GitHub readme)</pre>
+        <a class="back-top" href="#top"><i class="fa-solid fa-arrow-up"></i> Back to top</a>
+      </div>
+
+      <div class="doc-card" id="run">
+        <h2><i class="fa-solid fa-play"></i> 11. Run Locally</h2>
+        <ul>
+          <li>Download or clone the repository.</li>
+          <li>Keep all files in the same folder.</li>
+          <li>Open <code>index.html</code> in any browser.</li>
+          <li>No installation or server is needed.</li>
+        </ul>
+        <pre>git clone https://github.com/pandeyujjwal975/aqicalc.git
+cd aqicalc</pre>
+        <a class="back-top" href="#top"><i class="fa-solid fa-arrow-up"></i> Back to top</a>
+      </div>
+
+      <div class="doc-card" id="deploy">
+        <h2><i class="fa-solid fa-rocket"></i> 12. Deploy on GitHub Pages</h2>
+        <ul>
+          <li>Push all files to the <code>aqicalc</code> repository.</li>
+          <li>Open repository <b>Settings</b>, then <b>Pages</b>.</li>
+          <li>Select branch <code>main</code> and folder <code>/ (root)</code>.</li>
+          <li>Click <b>Save</b> and wait 1-2 minutes.</li>
+          <li>Your site will be live at <code>https://pandeyujjwal975.github.io/aqicalc/</code></li>
+        </ul>
+        <a class="back-top" href="#top"><i class="fa-solid fa-arrow-up"></i> Back to top</a>
+      </div>
+
+      <div class="doc-card" id="contribute">
+        <h2><i class="fa-solid fa-code-pull-request"></i> 13. How to Contribute</h2>
+        <ul>
+          <li>Fork the repository.</li>
+          <li>Create a branch: <code>git checkout -b feature-name</code></li>
+          <li>Make your change and commit it.</li>
+          <li>Push the branch and open a pull request.</li>
+          <li>Found a bug? Open an issue with a screenshot.</li>
+        </ul>
+        <a class="back-top" href="#top"><i class="fa-solid fa-arrow-up"></i> Back to top</a>
+      </div>
+
+      <div class="doc-card" id="faq">
+        <h2><i class="fa-solid fa-circle-question"></i> 14. FAQ</h2>
+        <p><b>Is this medically exact?</b><br>No. It is a rule of thumb for awareness.</p>
+        <p style="margin-top:12px"><b>Why Indian AQI breakpoints?</b><br>Because this tool is made mainly for Indian cities.</p>
+        <p style="margin-top:12px"><b>Where do I get my city's AQI?</b><br>From any weather app, Google search, or the CPCB website.</p>
+        <p style="margin-top:12px"><b>Can I share the report image?</b><br>Yes. Download the PNG report and share it anywhere.</p>
+        <p style="margin-top:12px"><b>Can I use this code?</b><br>Yes, with credit to the author.</p>
+        <a class="back-top" href="#top"><i class="fa-solid fa-arrow-up"></i> Back to top</a>
+      </div>
+
+      <div class="doc-card" id="disclaimer">
+        <h2><i class="fa-solid fa-triangle-exclamation"></i> 15. Disclaimer</h2>
+        <ul>
+          <li>This is an estimate, not a medical measurement.</li>
+          <li>Cigarette smoke and polluted air harm the body differently.</li>
+          <li>Real risk depends on age, health, exposure time, and mask use.</li>
+          <li>For health advice, consult a doctor.</li>
+        </ul>
+        <a class="back-top" href="#top"><i class="fa-solid fa-arrow-up"></i> Back to top</a>
+      </div>
+
+      <div class="doc-card" id="author">
+        <h2><i class="fa-solid fa-user"></i> 16. Author</h2>
+        <p><b>Ujjwal Pandey</b></p>
+        <ul>
+          <li><i class="fa-brands fa-github"></i> GitHub: <a href="https://github.com/pandeyujjwal975" target="_blank">@pandeyujjwal975</a></li>
+          <li><i class="fa-solid fa-envelope"></i> Email: <a href="mailto:pandeyujjwal975@gmail.com">pandeyujjwal975@gmail.com</a></li>
+        </ul>
+        <a class="back-top" href="#top"><i class="fa-solid fa-arrow-up"></i> Back to top</a>
+      </div>
+
+    </section>
+  </main>
+
+  <footer>
+    <p><i class="fa-regular fa-copyright"></i> 2026 Ujjwal Pandey | <i class="fa-solid fa-smoking"></i> AQI to Cigarette Calculator</p>
+    <p>
+      <a href="index.html"><i class="fa-solid fa-calculator"></i> Calculator</a>
+      &nbsp;|&nbsp;
+      <a href="https://github.com/pandeyujjwal975/aqicalc" target="_blank"><i class="fa-brands fa-github"></i> aqicalc</a>
+      &nbsp;|&nbsp;
+      <a href="mailto:pandeyujjwal975@gmail.com"><i class="fa-solid fa-envelope"></i> pandeyujjwal975@gmail.com</a>
+    </p>
+  </footer>
+
+  <script>
+    const tocHead = document.getElementById('tocHead');
+    const tocToggle = document.getElementById('tocToggle');
+    const tocList = document.getElementById('tocList');
+    tocHead.addEventListener('click', () => {
+      tocList.classList.toggle('hide');
+      tocToggle.classList.toggle('closed');
+    });
+  </script>
+
+</body>
+</html>

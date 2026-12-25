@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AQI to Cigarette Calculator</title>
+  <meta name="description" content="Convert your city AQI into cigarette equivalent per day.">
+  <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/3069/3069186.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* LOADER ONLY */
+    .loader-overlay{position:fixed;inset:0;z-index:200;background:rgba(246,244,239,.88);backdrop-filter:blur(6px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+    .loader-overlay.hide{display:none}
+    .loader-ring{width:64px;height:64px;border-radius:50%;border:6px solid #E7E0D6;border-top-color:#C2410C;animation:loaderSpin .75s linear infinite}
+    .loader-overlay p{font-weight:800;color:#1C1917;font-size:16px}
+    .loader-overlay small{color:#78716C;font-weight:600;margin-top:-10px}
+    @keyframes loaderSpin{to{transform:rotate(360deg)}}
+    #calcBtn:disabled{opacity:.65;cursor:not-allowed;transform:none}
+  </style>
+</head>
+<body>
+
+  <div class="loader-overlay hide" id="loader">
+    <div class="loader-ring"></div>
+    <p>Calculating...</p>
+    <small>Checking cigarette equivalent</small>
+  </div>
+
+  <header class="navbar">
+    <div class="logo"><i class="fa-solid fa-smoking"></i> AQI<span>Calc</span></div>
+    <nav>
+      <a href="index.html"><i class="fa-solid fa-calculator"></i><span>Calculator</span></a>
+      <a href="docs.html"><i class="fa-solid fa-book"></i><span>Docs</span></a>
+      <a href="https://github.com/pandeyujjwal975/aqicalc" target="_blank"><i class="fa-brands fa-github"></i><span>GitHub</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-badge"><i class="fa-solid fa-wind"></i> Air Pollution Awareness</div>
+      <h1>Your city air equals<br><span>how many cigarettes?</span></h1>
+      <p>Enter your city's AQI and see how many cigarettes you are smoking every day without smoking.</p>
+    </section>
+
+    <section class="card">
+      <div class="cigarette-wrap">
+        <div class="cigarette-scene" id="cigaretteScene">
+          <span class="smoke s1"></span><span class="smoke s2"></span><span class="smoke s3"></span>
+          <span class="smoke s4"></span><span class="smoke s5"></span><span class="smoke s6"></span>
+          <div class="cigarette">
+            <div class="filter"></div>
+            <div class="paper"></div>
+            <div class="ash"></div>
+            <div class="burn"></div>
+          </div>
+        </div>
+      </div>
+
+      <label for="aqiInput"><i class="fa-solid fa-gauge-high"></i> Enter AQI (0 - 500)</label>
+      <div class="input-row">
+        <input type="number" id="aqiInput" min="0" max="500" value="200" placeholder="Example: 200">
+        <button id="calcBtn" type="button"><i class="fa-solid fa-calculator"></i> Calculate</button>
+      </div>
+
+      <input type="range" id="aqiRange" min="0" max="500" value="200">
+
+      <div class="quick-btns">
+        <button type="button" data-aqi="50">AQI 50</button>
+        <button type="button" data-aqi="100">AQI 100</button>
+        <button type="button" data-aqi="200">AQI 200</button>
+        <button type="button" data-aqi="300">AQI 300</button>
+        <button type="button" data-aqi="450">AQI 450</button>
+      </div>
+
+      <div class="result hidden" id="resultBox">
+        <div class="result-main">
+          <i class="fa-solid fa-smoking"></i>
+          <span id="cigPerDay">0.0</span>
+          <small>cigarettes per day</small>
+        </div>
+
+        <div class="result-grid">
+          <div><i class="fa-solid fa-gauge"></i><b id="aqiValue">-</b><small>AQI</small></div>
+          <div><i class="fa-solid fa-wind"></i><b id="pmValue">-</b><small>PM2.5 µg/m³</small></div>
+          <div><i class="fa-solid fa-calendar-week"></i><b id="cigPerWeek">-</b><small>Per Week</small></div>
+          <div><i class="fa-solid fa-calendar-days"></i><b id="cigPerMonth">-</b><small>Per Month</small></div>
+        </div>
+
+        <p><b id="levelText">-</b></p>
+        <p id="healthMsg">-</p>
+
+        <div class="action-btns">
+          <button id="shareBtn" type="button"><i class="fa-solid fa-share-nodes"></i> Share Result</button>
+          <button id="downloadBtn" type="button" class="btn-dark"><i class="fa-solid fa-download"></i> Download Report</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="sheet-overlay hidden" id="sheetOverlay">
+    <div class="share-sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h3><i class="fa-solid fa-share-nodes"></i> Share Result</h3>
+        <button id="closeSheet" type="button" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <p class="share-preview" id="sharePreview"></p>
+      <div class="share-grid">
+        <button type="button" id="waShare" class="share-item"><span class="share-icon wa"><i class="fa-brands fa-whatsapp"></i></span>WhatsApp</button>
+        <button type="button" id="tgShare" class="share-item"><span class="share-icon tg"><i class="fa-brands fa-telegram"></i></span>Telegram</button>
+        <button type="button" id="emailShare" class="share-item"><span class="share-icon mail"><i class="fa-solid fa-envelope"></i></span>Email</button>
+        <button type="button" id="copyShare" class="share-item"><span class="share-icon copy"><i class="fa-solid fa-copy"></i></span>Copy</button>
+        <button type="button" id="pngShare" class="share-item"><span class="share-icon png"><i class="fa-solid fa-image"></i></span>PNG Report</button>
+        <button type="button" id="moreShare" class="share-item"><span class="share-icon more"><i class="fa-solid fa-ellipsis"></i></span>More</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <footer>
+    <p><i class="fa-regular fa-copyright"></i> 2026 Ujjwal Pandey | <i class="fa-solid fa-smoking"></i> AQI to Cigarette Calculator</p>
+    <p>
+      <a href="docs.html"><i class="fa-solid fa-book"></i> Documentation</a>
+      &nbsp;|&nbsp;
+      <a href="https://github.com/pandeyujjwal975/aqicalc" target="_blank"><i class="fa-brands fa-github"></i> aqicalc</a>
+      &nbsp;|&nbsp;
+      <a href="mailto:pandeyujjwal975@gmail.com"><i class="fa-solid fa-envelope"></i> pandeyujjwal975@gmail.com</a>
+    </p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    /* LOADER ONLY */
+    const loader = document.getElementById('loader');
+    const calcBtnLoader = document.getElementById('calcBtn');
+    const resultBoxLoader = document.getElementById('resultBox');
+    let loaderTimer;
+
+    function showLoader() {
+      clearTimeout(loaderTimer);
+      loader.classList.remove('hide');
+      calcBtnLoader.disabled = true;
+      resultBoxLoader.classList.add('hidden');
+
+      loaderTimer = setTimeout(() => {
+        loader.classList.add('hide');
+        calcBtnLoader.disabled = false;
+        resultBoxLoader.classList.remove('hidden');
+        resultBoxLoader.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 900);
+    }
+
+    calcBtnLoader.addEventListener('click', showLoader);
+    document.querySelectorAll('.quick-btns button').forEach(btn => {
+      btn.addEventListener('click', showLoader);
+    });
+    document.getElementById('aqiInput').addEventListener('keydown', e => {
+      if (e.key === 'Enter') showLoader();
+    });
+  </script>
+</body>
+</html>
