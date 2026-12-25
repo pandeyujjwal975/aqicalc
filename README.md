@@ -1,5 +1,5 @@
 <h1 align="center">
-  <img src="https://cdn-icons-png.flaticon.com/512/3069/3069186.png" width="34" height="34">
+  <img src="https://img.icons8.com/ios-filled/50/C2410C/cigarette.png" width="38" height="38">
   AQICalc
 </h1>
 
