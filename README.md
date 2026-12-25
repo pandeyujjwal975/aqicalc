@@ -1,5 +1,5 @@
 <h1 align="center">
-  <img src="https://img.icons8.com/ios-filled/50/C2410C/cigarette.png" width="38" height="38">
+  <img src="https://api.iconify.design/fa6-solid/smoking.svg?color=%23C2410C" width="42" height="42">
   AQICalc
 </h1>
 
